@@ -10,9 +10,13 @@
     <target />
     <note>Generated apps may fail after updating. Make sure to recompile your ODDs.</note>
     <changelog>
-        <change version="6.1.2">
+        <change version="6.2.0">
         <ul xmlns="http://www.w3.org/1999/xhtml">
             <li>Fix: docx output mode errors on string values returned for list items.</li>
+            <li>Fix: ODD processing model merge no longer evaluates @mode on elementSpec.
+                The attribute is intended for schema generation only. Child elementSpec
+                models now override parent models regardless of @mode, and child specs
+                without models inherit parent models.</li>
         </ul>
         </change>
         <change version="6.1.1">
@@ -221,5 +225,4 @@
             </ul>
         </change>
     </changelog>
-    <permissions user="tei" group="tei" password="simple" mode="rw-rw-r--" />
 </meta>
