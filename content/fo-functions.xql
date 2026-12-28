@@ -295,8 +295,10 @@ declare function pmf:graphic($config as map(*), $node as node(), $class as xs:st
         if (matches($url, "^\w+://")) then
             $url
         else
-            request:get-scheme() || "://" || request:get-server-name() || ":" || request:get-server-port() ||
-            request:get-context-path() || "/rest/" || util:collection-name($node) || "/" || $url
+            (: Read the image straight from the database instead of through the REST server:
+               eXist 6.4.2 refuses network access, which includes requests back to the server
+               itself, unless the user is a dba or in the network-access-group of conf.xml :)
+            "xmldb:exist://" || util:collection-name($node) || "/" || $url
     let $width := if ($scale) then (100 * $scale) || "%" else $width
     let $height := if ($scale) then (100 * $scale) || "%" else $height
     return
