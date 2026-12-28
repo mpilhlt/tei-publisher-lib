@@ -110,7 +110,7 @@ declare %private function odd:merge($parent as element(tei:TEI), $child as eleme
                         (: Copy element specs which are not overwritten by child :)
                         for $spec in $parent//elementSpec
                         group by $ident := $spec/@ident
-                        let $childSpec := $childSpecs($ident)[@mode = "change"]
+                        let $childSpec := $childSpecs($ident)
                         return
                             if ($childSpec) then
                                 if ($childSpec/(model|modelGrp|modelSequence)) then

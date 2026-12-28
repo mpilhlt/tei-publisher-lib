@@ -34,6 +34,20 @@ function todd:_setup() {
         <elementSpec ident="p" mode="change"/>
       </body></text>
     </TEI>
+  ),
+  xmldb:store($todd:ROOT, 'child-override.odd',
+    <TEI xmlns="http://www.tei-c.org/ns/1.0">
+      <teiHeader>
+        <encodingDesc>
+          <schemaSpec source="parent.odd"/>
+        </encodingDesc>
+      </teiHeader>
+      <text><body>
+        <elementSpec ident="p" mode="add">
+          <model behaviour="override"/>
+        </elementSpec>
+      </body></text>
+    </TEI>
   )
 };
 
@@ -52,9 +66,17 @@ function todd:compile-merges-parent-and-child() as xs:boolean {
 
 declare
   %test:assertTrue
-function todd:compile-copies-model-on-change() as xs:boolean {
+function todd:compile-copies-parent-model-when-child-has-none() as xs:boolean {
   let $doc := odd:get-compiled($todd:ROOT, 'child.odd')
   let $p := $doc//tei:elementSpec[@ident='p']
   return exists($p/tei:model)
+};
+
+declare
+  %test:assertTrue
+function todd:compile-child-models-override-parent-regardless-of-mode() as xs:boolean {
+  let $doc := odd:get-compiled($todd:ROOT, 'child-override.odd')
+  let $p := $doc//tei:elementSpec[@ident='p']
+  return exists($p/tei:model) and $p/tei:model/@behaviour = 'override'
 };
 
